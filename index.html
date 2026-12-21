@@ -1,0 +1,416 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SwipeRightVIP · Swipe, play and spoil. $14.99 for 30 days</title>
+<meta name="description" content="SwipeRightVIP: swipe through beautiful women, play free blackjack and slots, open the private Vault and tip your favorites live. $14.99 for 30 days.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://api.fontshare.com">
+<link href="https://api.fontshare.com/v2/css?f[]=clash-display@500,600,700&display=swap" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0b0a09; --ink-2:#141210; --ink-3:#1d1a16; --line:rgba(244,236,222,.12);
+  --cream:#f4ecde; --mute:#b8ad9c; --gold:#d9ad55; --gold-2:#f0cf86; --red:#e2564b;
+  --display:'Clash Display',system-ui,sans-serif; --body:'Satoshi',system-ui,sans-serif;
+  --r:18px; --pad:clamp(20px,5vw,64px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--ink);color:var(--cream);font-family:var(--body);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+.wrap{max-width:1200px;margin:0 auto;padding:0 var(--pad)}
+h1,h2,h3{font-family:var(--display);font-weight:600;line-height:1.02;letter-spacing:-.02em}
+h2{font-size:clamp(34px,5vw,60px)}
+h2 em,h1 em{font-style:normal;color:var(--gold)}
+.kicker{font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);font-weight:700;margin-bottom:16px;display:block}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:10px;padding:17px 30px;border-radius:999px;font-weight:700;font-size:17px;text-decoration:none;transition:transform .2s,box-shadow .2s,background .2s;cursor:pointer;border:0}
+.btn-gold{background:linear-gradient(180deg,var(--gold-2),var(--gold));color:#1a1208;box-shadow:0 10px 30px rgba(217,173,85,.28)}
+.btn-gold:hover{transform:translateY(-2px);box-shadow:0 16px 40px rgba(217,173,85,.42)}
+.btn-ghost{color:var(--cream);border:1px solid var(--line);background:transparent}
+.btn-ghost:hover{border-color:var(--gold);color:var(--gold-2)}
+.btn .arr{transition:transform .2s}.btn:hover .arr{transform:translateX(4px)}
+
+/* nav */
+nav{position:fixed;inset:0 0 auto;z-index:50;transition:background .3s,backdrop-filter .3s}
+nav.solid{background:rgba(11,10,9,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:70px}
+.logo{font-family:var(--display);font-weight:700;font-size:26px;letter-spacing:-.03em;text-decoration:none}
+.logo b{color:var(--gold);font-weight:700}
+nav .btn{padding:11px 20px;font-size:15px}
+nav .links{display:flex;gap:10px;align-items:center}
+nav .login{font-size:15px;text-decoration:none;color:var(--mute);padding:8px 10px}
+nav .login:hover{color:var(--cream)}
+
+/* hero */
+.hero{position:relative;min-height:100svh;display:grid;align-items:center;padding:110px 0 60px;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:-20% -10% auto auto;width:70vw;height:70vw;background:radial-gradient(circle,rgba(217,173,85,.16),transparent 60%);pointer-events:none}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center;position:relative}
+.hero h1{font-size:clamp(52px,8.4vw,116px);margin-bottom:24px}
+.hero p.lede{font-size:clamp(18px,1.6vw,21px);color:var(--mute);max-width:520px;margin-bottom:34px}
+.cta-row{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.price-note{margin-top:18px;font-size:14px;color:var(--mute)}
+.price-note strong{color:var(--cream)}
+.hero-img{position:relative;border-radius:28px;overflow:hidden;aspect-ratio:3/4;box-shadow:0 40px 120px rgba(0,0,0,.6),0 0 0 1px var(--line)}
+.hero-img img{width:100%;height:100%;object-fit:cover}
+.chip{position:absolute;background:rgba(11,10,9,.78);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:999px;padding:10px 16px;font-size:14px;font-weight:700;display:flex;gap:8px;align-items:center;animation:float 5s ease-in-out infinite}
+.chip.a{top:5%;left:5%}.chip.b{bottom:5%;right:5%;animation-delay:-2.5s}
+@keyframes float{50%{transform:translateY(-10px)}}
+.trust{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:34px;font-size:14px;color:var(--mute)}
+.trust span::before{content:"✓ ";color:var(--gold)}
+
+/* marquee */
+.marquee{border-block:1px solid var(--line);background:var(--ink-2);overflow:hidden;padding:18px 0}
+.marquee .track{display:flex;gap:48px;width:max-content;animation:mq 32s linear infinite;font-family:var(--display);font-size:22px;font-weight:500;white-space:nowrap}
+.marquee .track span{display:flex;gap:48px;align-items:center}
+.marquee i{font-style:normal;color:var(--gold)}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+section{padding:clamp(72px,10vw,130px) 0}
+
+/* swipe demo */
+.demo .wrap{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.demo p{color:var(--mute);max-width:470px;margin:20px 0 28px}
+.stats{display:flex;gap:36px;margin-top:8px}
+.stats b{display:block;font-family:var(--display);font-size:40px;color:var(--cream);line-height:1}
+.stats small{color:var(--mute);font-size:14px}
+.phone{width:min(360px,86vw);margin:0 auto;background:#050505;border-radius:46px;padding:14px;box-shadow:0 0 0 2px #2a261f,0 40px 100px rgba(0,0,0,.7);position:relative}
+.phone .screen{background:var(--ink-3);border-radius:34px;overflow:hidden;padding:16px 14px 18px}
+.phone .bar{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--mute);padding:4px 6px 12px}
+.phone .bar .logo{font-size:17px}
+.stack{position:relative;aspect-ratio:3/4;touch-action:pan-y}
+.card{position:absolute;inset:0;border-radius:22px;overflow:hidden;background:#222;box-shadow:0 10px 30px rgba(0,0,0,.4);cursor:grab;user-select:none;will-change:transform}
+.card img{width:100%;height:100%;object-fit:cover;object-position:center 20%;pointer-events:none}
+.card .tag{position:absolute;left:0;right:0;bottom:0;padding:50px 16px 14px;background:linear-gradient(transparent,rgba(0,0,0,.78));font-weight:700}
+.card .tag small{display:block;font-weight:400;color:#ddd;font-size:13px}
+.card .stamp{position:absolute;top:22px;padding:6px 14px;border:3px solid;border-radius:10px;font-family:var(--display);font-weight:700;font-size:26px;opacity:0;transform:rotate(-12deg)}
+.card .stamp.like{left:18px;color:var(--gold-2)}
+.card .stamp.nope{right:18px;color:var(--red);transform:rotate(12deg)}
+.card.done{transition:transform .45s ease,opacity .45s}
+.btns{display:flex;justify-content:center;gap:22px;margin-top:16px}
+.btns button{width:62px;height:62px;border-radius:50%;border:0;font-size:26px;cursor:pointer;transition:transform .15s}
+.btns button:hover{transform:scale(1.08)}.btns button:active{transform:scale(.94)}
+.b-x{background:#f4ecde;color:#333}.b-h{background:linear-gradient(180deg,var(--gold-2),var(--gold));color:#3a2608}.b-t{background:#2b2620;color:var(--gold-2);width:50px!important;height:50px!important;font-size:20px!important;align-self:center}
+.end{position:absolute;inset:0;border-radius:22px;display:grid;place-items:center;text-align:center;padding:24px;background:radial-gradient(circle at 50% 30%,#2c2418,#15120f);border:1px dashed rgba(217,173,85,.4)}
+.end h3{font-size:28px;margin-bottom:10px}.end p{color:var(--mute);font-size:15px;margin:0 0 18px}
+.end .btn{padding:13px 22px;font-size:15px}
+.hint{text-align:center;color:var(--mute);font-size:13px;margin-top:14px}
+
+/* features */
+.features{background:var(--ink-2);border-block:1px solid var(--line)}
+.f-head{max-width:720px;margin-bottom:56px}
+.f-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.f-card{background:var(--ink-3);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;transition:transform .3s,border-color .3s}
+.f-card:hover{transform:translateY(-6px);border-color:rgba(217,173,85,.45)}
+.f-card .ph{aspect-ratio:4/3;overflow:hidden}
+.f-card .ph img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.f-card:hover .ph img{transform:scale(1.05)}
+.f-card .tx{padding:24px 24px 28px}
+.f-card h3{font-size:26px;margin-bottom:10px}
+.f-card p{color:var(--mute);font-size:16px}
+.badge{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);border:1px solid rgba(217,173,85,.4);border-radius:999px;padding:3px 10px;margin-bottom:12px}
+
+/* moments */
+.moments .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.moments .intro{grid-column:1/-1;max-width:700px;margin-bottom:26px}
+.m{border-top:2px solid var(--gold);padding-top:18px}
+.m b{font-family:var(--display);font-size:22px;display:block;margin-bottom:6px}
+.m p{color:var(--mute);font-size:15px}
+
+/* steps */
+.steps{background:var(--ink-2);border-block:1px solid var(--line)}
+.s-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:50px}
+.s{padding:30px;border:1px solid var(--line);border-radius:var(--r);background:var(--ink)}
+.s .n{font-family:var(--display);font-size:54px;color:var(--gold);line-height:1;margin-bottom:14px}
+.s h3{font-size:24px;margin-bottom:8px}.s p{color:var(--mute);font-size:16px}
+
+/* pricing */
+.price .wrap{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.ticket{border-radius:26px;padding:40px;background:linear-gradient(160deg,#241d13,#120f0b 60%);border:1px solid rgba(217,173,85,.45);box-shadow:0 30px 90px rgba(217,173,85,.12)}
+.ticket .amt{font-family:var(--display);font-size:clamp(64px,8vw,96px);font-weight:600;line-height:1}
+.ticket .amt small{white-space:nowrap;font-size:22px;color:var(--mute);font-weight:500}
+.ticket ul{list-style:none;margin:26px 0 30px;display:grid;gap:12px}
+.ticket li::before{content:"✦ ";color:var(--gold)}
+.ticket .fine{font-size:13px;color:var(--mute);margin-top:16px}
+.vault-img{border-radius:26px;overflow:hidden;aspect-ratio:4/5;box-shadow:0 0 0 1px var(--line)}
+.vault-img img{width:100%;height:100%;object-fit:cover;object-position:center 25%}
+
+/* faq */
+.faq .wrap{max-width:860px}
+details{border-bottom:1px solid var(--line);padding:22px 0}
+summary{cursor:pointer;list-style:none;font-family:var(--display);font-size:22px;font-weight:500;display:flex;justify-content:space-between;gap:20px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--gold);transition:transform .3s;font-size:28px;line-height:1}
+details[open] summary::after{transform:rotate(45deg)}
+details p{color:var(--mute);margin-top:12px;max-width:700px}
+
+/* closer */
+.closer{text-align:center;padding-bottom:60px;position:relative;overflow:hidden}
+.closer h2{font-size:clamp(44px,7vw,92px);margin-bottom:22px}
+.closer p{color:var(--mute);margin-bottom:34px}
+.closer .big{font-family:var(--display);font-weight:700;font-size:min(11.5vw,160px);line-height:.9;white-space:nowrap;letter-spacing:-.05em;color:transparent;background:linear-gradient(180deg,rgba(217,173,85,.35),rgba(217,173,85,0));-webkit-background-clip:text;background-clip:text;margin-top:70px;user-select:none}
+
+footer{background:#060505;border-top:1px solid var(--line);padding:36px 0 110px;font-size:13px;color:var(--mute)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:18px 30px;justify-content:space-between}
+footer nav{position:static;display:flex;flex-wrap:wrap;gap:8px 18px}
+footer a{text-decoration:none}footer a:hover{color:var(--cream)}
+
+/* sticky mobile bar */
+.dock{position:fixed;left:12px;right:12px;bottom:12px;z-index:60;display:none;align-items:center;justify-content:space-between;gap:12px;padding:10px 10px 10px 18px;background:rgba(20,18,16,.92);backdrop-filter:blur(12px);border:1px solid rgba(217,173,85,.35);border-radius:999px;transform:translateY(140%);transition:transform .35s}
+.dock.show{transform:none}
+.dock b{font-family:var(--display);font-size:18px}.dock small{display:block;color:var(--mute);font-size:12px;line-height:1.2}
+.dock .btn{padding:12px 20px;font-size:15px}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s ease}
+.rv.in{opacity:1;transform:none}
+.no-js .rv{opacity:1;transform:none}
+
+/* age gate */
+.gate{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:rgba(6,5,5,.9);backdrop-filter:blur(18px);padding:20px}
+.gate[hidden]{display:none}
+.gate .box{max-width:440px;text-align:center;background:var(--ink-3);border:1px solid rgba(217,173,85,.4);border-radius:24px;padding:40px 30px}
+.gate .logo{font-size:34px;display:block;margin-bottom:16px}
+.gate p{color:var(--mute);font-size:15px;margin-bottom:24px}
+.gate .cta-row{justify-content:center}
+.gate a.out{font-size:14px;color:var(--mute)}
+
+@media (max-width:900px){
+  .hero .wrap,.demo .wrap,.price .wrap{grid-template-columns:1fr;gap:44px}
+  .hero{padding-top:96px}
+  .hero-img{max-width:440px;width:100%;margin:0 auto}
+  .f-grid,.s-grid{grid-template-columns:1fr}
+  .moments .wrap{grid-template-columns:1fr 1fr}
+  .dock{display:flex}
+  nav .login{display:none}
+}
+@media (max-width:480px){.moments .wrap{grid-template-columns:1fr}.stats{gap:22px}.stats b{font-size:32px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body class="no-js">
+
+<div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gateT">
+  <div class="box">
+    <span class="logo">SwipeRight<b>VIP</b></span>
+    <h3 id="gateT" style="font-size:24px;margin-bottom:10px">Adults only</h3>
+    <p>SwipeRightVIP features adult entertainers. You must be 18 or older to enter. By continuing you agree to the <a href="https://chattimenow.com/tos" target="_blank" rel="noopener">Terms</a>.</p>
+    <div class="cta-row"><button class="btn btn-gold" id="enter">I'm 18+ · Enter</button></div>
+    <p style="margin:18px 0 0"><a class="out" href="https://www.google.com">Leave</a></p>
+  </div>
+</div>
+
+<nav id="nav"><div class="wrap">
+  <a class="logo" href="#top">SwipeRight<b>VIP</b></a>
+  <div class="links">
+    <a class="login" href="https://chattimenow.com/sign-in?target_url=%2Fvip%2F">Log in</a>
+    <a class="btn btn-gold" data-cta href="#">Get VIP · $14.99</a>
+  </div>
+</div></nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div class="rv">
+      <span class="kicker">The VIP swipe pass</span>
+      <h1>Swipe.<br>Play.<br><em>Spoil.</em></h1>
+      <p class="lede">Beautiful women and casino games right in your pocket. Swipe through thousands of photos, play free blackjack and slots, open the private Vault and tip your favorites live.</p>
+      <div class="cta-row">
+        <a class="btn btn-gold" data-cta href="#">Get VIP now · $14.99 <span class="arr">→</span></a>
+        <a class="btn btn-ghost" href="#demo">Try the swiper</a>
+      </div>
+      <p class="price-note"><strong>$14.99 for 30 days.</strong> Cancel anytime from your account.</p>
+      <div class="trust"><span>Works on any phone</span><span>Discreet billing</span><span>Set up in about a minute</span></div>
+    </div>
+    <div class="hero-img rv">
+      <img src="assets/hero.jpg" alt="A hand holding a phone showing a swipe card with a smiling woman" fetchpriority="high">
+      <div class="chip a">❤️ Saved to favorites</div>
+      <div class="chip b">🃏 Blackjack! 21</div>
+    </div>
+  </div>
+</header>
+
+<div class="marquee" aria-hidden="true"><div class="track">
+  <span>15,000+ photos <i>✦</i> Free blackjack &amp; slots <i>✦</i> The private Vault <i>✦</i> Tip her live <i>✦</i> Fidget-spinner fun <i>✦</i> $14.99 for 30 days <i>✦</i></span>
+  <span>15,000+ photos <i>✦</i> Free blackjack &amp; slots <i>✦</i> The private Vault <i>✦</i> Tip her live <i>✦</i> Fidget-spinner fun <i>✦</i> $14.99 for 30 days <i>✦</i></span>
+</div></div>
+
+<section class="demo" id="demo">
+  <div class="wrap">
+    <div class="rv">
+      <span class="kicker">Try it right here</span>
+      <h2>Your new favorite<br><em>time killer.</em></h2>
+      <p>Swipe right to save her. Swipe left to see who's next. It's a fidget spinner with beautiful women, made for the commute, the waiting room, the layover and the couch after dinner.</p>
+      <div class="stats">
+        <div><b>15,000+</b><small>photos to swipe</small></div>
+        <div><b>32</b><small>tip hosts who thank you</small></div>
+        <div><b>$0</b><small>bet on the games</small></div>
+      </div>
+    </div>
+    <div class="rv">
+      <div class="phone">
+        <div class="screen">
+          <div class="bar"><span class="logo">SwipeRight<b>VIP</b></span><span>♠ 21 · 🎰</span></div>
+          <div class="stack" id="stack">
+            <div class="end"><div><h3>She's waiting.</h3><p>That was 3 of 15,000+. Unlock the full deck.</p><a class="btn btn-gold" data-cta href="#">Get VIP · $14.99</a></div></div>
+          </div>
+          <div class="btns">
+            <button class="b-x" id="nope" aria-label="Pass">✕</button>
+            <button class="b-t" data-cta-btn aria-label="Tip">$</button>
+            <button class="b-h" id="like" aria-label="Save">♥</button>
+          </div>
+        </div>
+      </div>
+      <p class="hint">Drag the card or tap the buttons</p>
+    </div>
+  </div>
+</section>
+
+<section class="features" id="features">
+  <div class="wrap">
+    <div class="f-head rv">
+      <span class="kicker">What VIP unlocks</span>
+      <h2>Everything you get<br>for <em>$14.99.</em></h2>
+    </div>
+    <div class="f-grid">
+      <article class="f-card rv">
+        <div class="ph"><img src="assets/games.jpg" alt="Phone showing blackjack and a slot machine" loading="lazy"></div>
+        <div class="tx"><span class="badge">Free play</span><h3>Blackjack &amp; slots</h3><p>Play with beautiful women dealing. Free chips, high scores and rewards, just for fun. No real money is ever bet.</p></div>
+      </article>
+      <article class="f-card rv">
+        <div class="ph"><img src="assets/vault.jpg" alt="Glamorous woman in a gold gown" style="object-position:center 20%" loading="lazy"></div>
+        <div class="tx"><span class="badge">VIP only</span><h3>The Vault</h3><p>Years of exclusive behind-the-scenes photos that have never been released anywhere else. Members only.</p></div>
+      </article>
+      <article class="f-card rv">
+        <div class="ph"><img src="assets/tip.jpg" alt="Man on a couch in a live video chat on his phone" loading="lazy"></div>
+        <div class="tx"><span class="badge">Live</span><h3>Tip &amp; spoil her</h3><p>Tip your favorite host in one tap and she gets paid. Chat live, request a private show and get thanked personally.</p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="moments">
+  <div class="wrap">
+    <div class="intro rv"><span class="kicker">Made for the in-between</span><h2>Bored? <em>Swipe.</em></h2></div>
+    <div class="m rv"><b>The commute</b><p>Train, bus or rideshare. Ten stops go by fast.</p></div>
+    <div class="m rv"><b>The layover</b><p>Delayed again? Get a high score at the gate.</p></div>
+    <div class="m rv"><b>The lunch break</b><p>Thirty minutes, a sandwich and a full deck.</p></div>
+    <div class="m rv"><b>The late night</b><p>Can't sleep? She's online and smiling.</p></div>
+  </div>
+</section>
+
+<section class="steps" id="how">
+  <div class="wrap">
+    <div class="rv"><span class="kicker">How it works</span><h2>In the deck in <em>about a minute.</em></h2></div>
+    <div class="s-grid">
+      <div class="s rv"><div class="n">01</div><h3>Create your account</h3><p>Pick a username and password. No waiting on an email to get started.</p></div>
+      <div class="s rv"><div class="n">02</div><h3>Unlock VIP</h3><p>$14.99 by card for 30 days, renewing so you never lose access. Cancel anytime.</p></div>
+      <div class="s rv"><div class="n">03</div><h3>Start swiping</h3><p>You land in the swiper right after you pay. A quick tour shows every button.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="price" id="price">
+  <div class="wrap">
+    <div class="ticket rv">
+      <span class="kicker">The VIP pass</span>
+      <div class="amt">$14.99 <small>/ 30 days</small></div>
+      <ul>
+        <li>15,000+ photos in the swiper</li>
+        <li>The private Vault, VIP only</li>
+        <li>Free blackjack and slots with rewards</li>
+        <li>Meet 32 special tip hosts</li>
+        <li>Live chat and one-tap tipping</li>
+      </ul>
+      <a class="btn btn-gold" data-cta href="#">Get VIP now <span class="arr">→</span></a>
+      <p class="fine">Renews every 30 days by card. Cancel anytime from your account page. Charges appear as ChatTimeNow.</p>
+    </div>
+    <div class="vault-img rv"><img src="assets/card1.jpg" alt="Smiling woman in a red dress" loading="lazy"></div>
+  </div>
+</section>
+
+<section class="faq" id="faq">
+  <div class="wrap">
+    <div class="rv" style="margin-bottom:30px"><span class="kicker">Questions</span><h2>Good to <em>know.</em></h2></div>
+    <details><summary>How much is VIP?</summary><p>$14.99 by card for 30 days. It renews every 30 days so you never lose access, and you can cancel anytime from your account page.</p></details>
+    <details><summary>How will it show on my statement?</summary><p>Charges appear as ChatTimeNow, the platform that runs SwipeRightVIP.</p></details>
+    <details><summary>Are blackjack and slots real gambling?</summary><p>No. They're free-play games with free chips, just for fun. No money is bet or won.</p></details>
+    <details><summary>Where do my tips go?</summary><p>A tip on a host's own profile goes straight to her. Vault photos are exclusive VIP content from the platform.</p></details>
+    <details><summary>What happens if VIP ends?</summary><p>The swiper and the Vault lock until you renew. Your account, tokens and saved favorites stay right where they are.</p></details>
+  </div>
+</section>
+
+<section class="closer">
+  <div class="wrap rv">
+    <h2>She's one swipe<br><em>away.</em></h2>
+    <p>$14.99 for 30 days. Cancel anytime.</p>
+    <a class="btn btn-gold" data-cta href="#">Get VIP now · $14.99 <span class="arr">→</span></a>
+  </div>
+  <div class="big" aria-hidden="true">SwipeRightVIP</div>
+</section>
+
+<footer><div class="wrap">
+  <div><span class="logo" style="font-size:20px">SwipeRight<b>VIP</b></span><br>18+ only. All performers are 18 years of age or older. Operated by ChatTimeNow.</div>
+  <nav>
+    <a href="https://chattimenow.com/tos" target="_blank" rel="noopener">Terms</a>
+    <a href="https://chattimenow.com/tos" target="_blank" rel="noopener">Privacy</a>
+    <a href="https://chattimenow.com/2257" target="_blank" rel="noopener">2257 Statement</a>
+    <a href="https://chattimenow.com/complaints-appeals" target="_blank" rel="noopener">Complaints &amp; Appeals</a>
+    <a href="https://chattimenow.com/support" target="_blank" rel="noopener">Support</a>
+  </nav>
+</div></footer>
+
+<div class="dock" id="dock"><div><b>$14.99</b><small>30 days · cancel anytime</small></div><a class="btn btn-gold" data-cta href="#">Get VIP</a></div>
+
+<script>
+document.body.classList.remove('no-js');
+// CTA links carry the landing source + any ad params through to checkout
+(function(){
+  const q=new URLSearchParams(location.search);
+  const p=new URLSearchParams();
+  p.set('next','/vip/');
+  p.set('utm_source',q.get('utm_source')||'swiperightvip');
+  p.set('utm_medium',q.get('utm_medium')||'landing');
+  ['utm_campaign','utm_content','utm_term','gclid'].forEach(k=>{if(q.get(k))p.set(k,q.get(k))});
+  const url='https://chattimenow.com/register?'+p.toString();
+  document.querySelectorAll('[data-cta]').forEach(a=>a.href=url);
+  document.querySelectorAll('[data-cta-btn]').forEach(b=>b.onclick=()=>location.href=url);
+})();
+// age gate
+(function(){
+  const g=document.getElementById('gate');
+  if(document.cookie.indexOf('svip18=1')>-1)g.hidden=true;
+  document.getElementById('enter').onclick=()=>{g.hidden=true;try{document.cookie='svip18=1;max-age=2592000;path=/'}catch(e){}};
+})();
+// nav + dock
+const nav=document.getElementById('nav'),dock=document.getElementById('dock');
+addEventListener('scroll',()=>{const y=scrollY;nav.classList.toggle('solid',y>30);dock.classList.toggle('show',y>innerHeight*.8&&(innerHeight+y)<document.body.scrollHeight-200)},{passive:true});
+// reveals
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%4)*80+'ms';io.observe(el)});
+// swipe demo
+(function(){
+  const stack=document.getElementById('stack');
+  const people=[{img:'assets/card3.jpg',n:'Online now',s:'Tap ♥ to save her'},{img:'assets/card2.jpg',n:'New in the Vault',s:'VIP-only photos'},{img:'assets/card4.jpg',n:'Dealing blackjack',s:'Free chips tonight'}];
+  
+  people[2].img='assets/card4.jpg';
+  const cards=people.map((p,i)=>{const c=document.createElement('div');c.className='card';c.style.zIndex=10+i;
+    c.innerHTML=`<img src="${p.img}" alt="" draggable="false"><span class="stamp like">SAVE</span><span class="stamp nope">NEXT</span><div class="tag">${p.n}<small>${p.s}</small></div>`;
+    stack.appendChild(c);return c});
+  let top=()=>cards.filter(c=>!c.dataset.gone).pop();
+  function fly(c,dir){c.dataset.gone=1;c.classList.add('done');c.style.transform=`translateX(${dir*140}%) rotate(${dir*24}deg)`;c.style.opacity=0;setTimeout(()=>c.remove(),460)}
+  document.getElementById('like').onclick=()=>{const c=top();c&&fly(c,1)};
+  document.getElementById('nope').onclick=()=>{const c=top();c&&fly(c,-1)};
+  let sx=0,dx=0,cur=null;
+  stack.addEventListener('pointerdown',e=>{cur=top();if(!cur||!e.target.closest('.card'))return cur=null;sx=e.clientX;dx=0;cur.setPointerCapture(e.pointerId);cur.style.cursor='grabbing'});
+  stack.addEventListener('pointermove',e=>{if(!cur)return;dx=e.clientX-sx;cur.style.transform=`translateX(${dx}px) rotate(${dx/18}deg)`;
+    cur.querySelector('.like').style.opacity=Math.max(0,dx/90);cur.querySelector('.nope').style.opacity=Math.max(0,-dx/90)});
+  const up=()=>{if(!cur)return;if(Math.abs(dx)>90)fly(cur,Math.sign(dx));else{cur.style.transition='transform .3s';cur.style.transform='';cur.querySelectorAll('.stamp').forEach(s=>s.style.opacity=0);const c=cur;setTimeout(()=>c.style.transition='',300)}cur=null};
+  stack.addEventListener('pointerup',up);stack.addEventListener('pointercancel',up);
+})();
+</script>
+</body>
+</html>
