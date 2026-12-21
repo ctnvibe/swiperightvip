@@ -374,9 +374,11 @@ document.body.classList.remove('no-js');
   p.set('next','/vip/');
   p.set('utm_source',q.get('utm_source')||'swiperightvip');
   p.set('utm_medium',q.get('utm_medium')||'landing');
-  ['utm_campaign','utm_content','utm_term','gclid'].forEach(k=>{if(q.get(k))p.set(k,q.get(k))});
+  ['utm_campaign','utm_content','utm_term','gclid','aclid'].forEach(k=>{if(q.get(k))p.set(k,q.get(k))});
   const url='https://chattimenow.com/register?'+p.toString();
   document.querySelectorAll('[data-cta]').forEach(a=>a.href=url);
+  const ac=q.get('aclid');
+  if(ac)document.querySelectorAll('a.login').forEach(a=>a.href='https://chattimenow.com/sign-in?target_url=%2Fvip%2F&aclid='+encodeURIComponent(ac));
   document.querySelectorAll('[data-cta-btn]').forEach(b=>b.onclick=()=>location.href=url);
 })();
 // age gate
