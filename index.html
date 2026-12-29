@@ -190,6 +190,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--cream)}
 }
 @media (max-width:480px){.moments .wrap{grid-template-columns:1fr}.stats{gap:22px}.stats b{font-size:32px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+@media(max-width:480px){#nav .btn{padding:10px 14px;font-size:13px;white-space:nowrap}#nav .logo{font-size:18px}}
 </style>
 </head>
 <body class="no-js">
@@ -234,8 +235,8 @@ footer a{text-decoration:none}footer a:hover{color:var(--cream)}
 </header>
 
 <div class="marquee" aria-hidden="true"><div class="track">
-  <span>15,000+ photos <i>✦</i> Free blackjack &amp; slots <i>✦</i> The private Vault <i>✦</i> Tip her live <i>✦</i> Fidget-spinner fun <i>✦</i> $14.99 for 30 days <i>✦</i></span>
-  <span>15,000+ photos <i>✦</i> Free blackjack &amp; slots <i>✦</i> The private Vault <i>✦</i> Tip her live <i>✦</i> Fidget-spinner fun <i>✦</i> $14.99 for 30 days <i>✦</i></span>
+  <span>15,000+ photos <i>✦</i> Free blackjack &amp; slots <i>✦</i> The private Vault <i>✦</i> Tip her live <i>✦</i> Boredom killer <i>✦</i> $14.99 for 30 days <i>✦</i></span>
+  <span>15,000+ photos <i>✦</i> Free blackjack &amp; slots <i>✦</i> The private Vault <i>✦</i> Tip her live <i>✦</i> Boredom killer <i>✦</i> $14.99 for 30 days <i>✦</i></span>
 </div></div>
 
 <section class="demo" id="demo">
@@ -243,7 +244,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--cream)}
     <div class="rv">
       <span class="kicker">Try it right here</span>
       <h2>Your new favorite<br><em>time killer.</em></h2>
-      <p>Swipe right to save her. Swipe left to see who's next. It's a fidget spinner with beautiful women, made for the commute, the waiting room, the layover and the couch after dinner.</p>
+      <p>Swipe right to save her. Swipe left to see who's next. A new beautiful woman every swipe, made for the commute, the waiting room, the layover and the couch after dinner. Your first 12 are free.</p>
       <div class="stats">
         <div><b>15,000+</b><small>photos to swipe</small></div>
         <div><b>32</b><small>tip hosts who thank you</small></div>
@@ -255,7 +256,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--cream)}
         <div class="screen">
           <div class="bar"><span class="logo">SwipeRight<b>VIP</b></span><span>♠ 21 · 🎰</span></div>
           <div class="stack" id="stack">
-            <div class="end"><div><h3>She's waiting.</h3><p>That was 3 of 15,000+. Unlock the full deck.</p><a class="btn btn-gold" data-cta href="#">Get VIP · $14.99</a></div></div>
+            <div class="end"><div><h3>She's waiting.</h3><p>That was your free taste. Unlock the full deck.</p><a class="btn btn-gold" data-cta href="#">Get VIP · $14.99</a></div></div>
           </div>
           <div class="btns">
             <button class="b-x" id="nope" aria-label="Pass">✕</button>
@@ -396,11 +397,11 @@ document.querySelectorAll('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%4)
 // swipe demo
 (function(){
   const stack=document.getElementById('stack');
-  const people=[{img:'assets/card3.jpg',n:'Online now',s:'Tap ♥ to save her'},{img:'assets/card2.jpg',n:'New in the Vault',s:'VIP-only photos'},{img:'assets/card4.jpg',n:'Dealing blackjack',s:'Free chips tonight'}];
-  
-  people[2].img='assets/card4.jpg';
+  // Free taste: 12 clear Vault photos, a different woman on every card. Shuffled on each visit.
+  const people=[...Array(12)].map((_,i)=>({img:`assets/taste${String(i+1).padStart(2,'0')}.jpg`}));
+  for(let i=people.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[people[i],people[j]]=[people[j],people[i]]}
   const cards=people.map((p,i)=>{const c=document.createElement('div');c.className='card';c.style.zIndex=10+i;
-    c.innerHTML=`<img src="${p.img}" alt="" draggable="false"><span class="stamp like">SAVE</span><span class="stamp nope">NEXT</span><div class="tag">${p.n}<small>${p.s}</small></div>`;
+    c.innerHTML=`<img src="${p.img}" alt="" draggable="false" loading="lazy"><span class="stamp like">SAVE</span><span class="stamp nope">NEXT</span><div class="tag">Free taste<small>${people.length-i} of ${people.length}</small></div>`;
     stack.appendChild(c);return c});
   let top=()=>cards.filter(c=>!c.dataset.gone).pop();
   function fly(c,dir){c.dataset.gone=1;c.classList.add('done');c.style.transform=`translateX(${dir*140}%) rotate(${dir*24}deg)`;c.style.opacity=0;setTimeout(()=>c.remove(),460)}
